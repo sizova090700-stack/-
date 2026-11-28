@@ -1,0 +1,28 @@
+import sys
+
+
+def min_deletions_to_psp(s: str) -> int:
+    stack = []
+    deletions = 0
+    for ch in s:
+        if ch == '(':
+            stack.append(ch)
+        else:  # ')'
+            if stack:
+                stack.pop()
+            else:
+                deletions += 1
+    deletions += len(stack)
+    return deletions
+
+
+def main():
+    data = sys.stdin.read().splitlines()
+    if not data:
+        return
+    s = data[0].strip()
+    print(min_deletions_to_psp(s))
+
+
+if __name__ == '__main__':
+    main()
