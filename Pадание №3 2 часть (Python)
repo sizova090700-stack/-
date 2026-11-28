@@ -1,0 +1,28 @@
+import sys
+
+
+def nearest_smaller_right(arr):
+    n = len(arr)
+    res = [-1] * n
+    stack = []  # хранит индексы элементов с возрастающими значениями снизу вверх
+    for i in range(n - 1, -1, -1):
+        while stack and arr[stack[-1]] >= arr[i]:
+            stack.pop()
+        if stack:
+            res[i] = arr[stack[-1]]
+        stack.append(i)
+    return res
+
+
+def main():
+    data = sys.stdin.read().splitlines()
+    if len(data) < 2:
+        return
+    n = int(data[0].strip())
+    arr = list(map(int, data[1].split()))
+    ans = nearest_smaller_right(arr)
+    print(' '.join(map(str, ans)))
+
+
+if __name__ == '__main__':
+    main()
