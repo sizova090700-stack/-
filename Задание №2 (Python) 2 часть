@@ -1,0 +1,24 @@
+import sys
+
+
+def min_cyclic_shift_right(s, t):
+    if len(s) != len(t):
+        return -1
+    doubled = s + s
+    pos = doubled.find(t)
+    if pos == -1 or pos >= len(s):
+        return -1
+    return pos
+
+
+def main():
+    data = sys.stdin.read().splitlines()
+    if len(data) < 2:
+        return
+    s = data[0].strip()
+    t = data[1].strip()
+    print(min_cyclic_shift_right(s, t))
+
+
+if __name__ == '__main__':
+    main()
