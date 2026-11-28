@@ -1,0 +1,48 @@
+import sys
+
+
+class Node:
+    __slots__ = ('val', 'left', 'right')
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+
+def insert(root, x):
+    if root is None:
+        return Node(x)
+    if x < root.val:
+        root.left = insert(root.left, x)
+    else:
+        root.right = insert(root.right, x)
+    return root
+
+
+def collect_one_child(root, res):
+    if root is None:
+        return
+    has_left = root.left is not None
+    has_right = root.right is not None
+    if has_left ^ has_right:          # ровно один ребёнок
+        res.append(root.val)
+    collect_one_child(root.left, res)
+    collect_one_child(root.right, res)
+
+
+def main():
+    data = list(map(int, sys.stdin.read().split()))
+    nums = [x for x in data if x != 0]
+
+    root = None
+    for x in nums:
+        root = insert(root, x)
+
+    ans = []
+    collect_one_child(root, ans)
+    ans.sort()
+    print(' '.join(map(str, ans)))
+
+
+if __name__ == '__main__':
+    main()
