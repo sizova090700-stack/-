@@ -1,0 +1,53 @@
+import sys
+
+
+class Node:
+    __slots__ = ('val', 'left', 'right')
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+
+def insert(root, x):
+    if root is None:
+        return Node(x)
+    if x < root.val:
+        root.left = insert(root.left, x)
+    else:
+        root.right = insert(root.right, x)
+    return root
+
+
+def check_balanced(root):
+    """
+    Возвращает кортеж (is_balanced, height).
+    Если поддерево несбалансировано, высота может быть любой.
+    """
+    if root is None:
+        return True, 0
+    left_bal, left_h = check_balanced(root.left)
+    if not left_bal:
+        return False, 0
+    right_bal, right_h = check_balanced(root.right)
+    if not right_bal:
+        return False, 0
+    if abs(left_h - right_h) > 1:
+        return False, 0
+    return True, max(left_h, right_h) + 1
+
+
+def main():
+    data = list(map(int, sys.stdin.read().split()))
+    nums = [x for x in data if x != 0]
+
+    root = None
+    for x in nums:
+        root = insert(root, x)
+
+    balanced, _ = check_balanced(root)
+    print('YES' if balanced else 'NO')
+
+
+if __name__ == '__main__':
+    main()
